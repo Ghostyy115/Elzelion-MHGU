@@ -1,27 +1,37 @@
 # Elzelion for MHGU Recomp
-Elzelion from Monster Hunter Frontier Z for MHGU Recomp. No game files included.
+Hunt Elzelion from Monster Hunter Frontier Z, with its own attacks, arena and music. Seven quests, its materials and the Elzelion GX armour are included.
 
-### [Download and install steps](https://github.com/Ghostyy115/Elzelion-MHGU/releases/tag/v1.0.0)
+## Before you start
+You need a Windows PC with:
+- [MHGU Recomp](https://github.com/morerokk/MHGURecomp/releases) and your own game data. Tested with 0.22.2, solo only.
+- [forge](https://github.com/Fexty12573/forge/releases) and [0-mhgu-sdk](https://github.com/super-wzk/mhgu-mods) in the `mods` folder, switched on.
+- Your own copy of Monster Hunter Frontier Z. The mod is built from its files, so it can't work without them.
+
+<details>
+<summary>Which Frontier Z version?</summary>
+
+The SHA-256 of `mhfo-hd.dll` must be:
+
+`0ad5b09c446ee63683de3e2f8c8c001d61da3bae0d7a16e61385dc797a709130`
+
+The installer checks it and tells you if it is a different version.
+</details>
+
+## Install
+1. Download **[Elzelion-MHGU.zip](https://github.com/Ghostyy115/Elzelion-MHGU/releases/download/v1.0.0/Elzelion-MHGU.zip)**.
+2. Unzip it anywhere **except** the `mods` folder, for example in Downloads.
+3. Close the game and run `Install-Elzelion.bat`. After about 2 minutes the mod is in the right place.
+4. Start the game. The quests are in the hub on the G rank pages, and each page opens when your hunter reaches that rank.
 
 ## Feedback
-Found a bug or have an idea? Click one of these:
+Pick one, fill in the short form and click **Create**. You need a free GitHub account.
 
 <p>
 <a href="https://github.com/Ghostyy115/Elzelion-MHGU/issues/new?template=1-bug-report.yml"><img src="images/bug.svg" width="400" alt="Bug report: something is broken or looks wrong"></a>
 <a href="https://github.com/Ghostyy115/Elzelion-MHGU/issues/new?template=2-suggestion.yml"><img src="images/idea.svg" width="400" alt="Suggestion: an idea to make the mod better"></a>
 </p>
 
-### How it works
-1. Click **Bug report** or **Suggestion**. You need a free GitHub account.
-2. Fill in the short form. Boxes with a red star must be filled in.
-3. Click **Create**. That's it! Answers will be on the same page.
+For a bug, close the game and add `log.txt` before you play again. The form shows where to find it.
 
-### Where is log.txt?
-It is in your MHGU Recomp folder, the same folder as `mhgurecomp.exe`. It shows what happened the last time you played.
-
-1. Something went wrong? Close the game.
-2. Drop `log.txt` in the bug report form.
-
-Already played again? Then the log of the problem is gone, because each start makes a new one. If it happens again, send that one.
-
-Look through it first. Everyone can see what you post, and it can contain folder names from your PC.
+## Credits
+Made with a lot of help from AI (Claude). Uses mhgu-sdk and tools by super-wzk (MIT License), and forge by Fexty12573. Monster Hunter belongs to Capcom.
