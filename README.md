@@ -17,6 +17,11 @@ Found a bug or have an idea? Click one of these:
 3. Click **Create**. That's it! Answers will be on the same page.
 
 ### Where is log.txt?
-It is in your MHGU Recomp folder, the same folder as `mhgurecomp.exe`. For a bug, copy it before you start the game again and drop it in the form.
+It is in your MHGU Recomp folder, the same folder as `mhgurecomp.exe`. It shows what happened the last time you played.
+
+1. Something went wrong? Close the game.
+2. Drop `log.txt` in the bug report form.
+
+Already played again? Then the log of the problem is gone, because each start makes a new one. If it happens again, send that one.
 
 Look through it first. Everyone can see what you post, and it can contain folder names from your PC.
