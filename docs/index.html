@@ -37,6 +37,8 @@ textarea { box-sizing: border-box; width: 100%; height: 320px; background: #161b
 'use strict';
 // Lines of these parts of the game can hold chat, player names, friend and session codes, or addresses: removed whole.
 const PRIVATE = new Set(['ldn', 'ryuldn', 'steam', 'discord', 'chat', 'swkbd', 'room', 'xbridge', 'autojoin', 'control', 'net', 'offline', 'lobby', 'friends']);
+// The report of a crash has no part name. It is kept, also right after a private line.
+const CRASH = /^\s*(?:\*\*\*|FATAL|host (?:backtrace|pc|lr)|guest:|engine modules loaded|f_[0-9a-f]+)/;
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 function clean(text) {
@@ -46,14 +48,16 @@ function clean(text) {
   for (const m of text.matchAll(/logged in as (.+?), app \d/g)) add(m[1]);
   for (const m of text.matchAll(/\[ldn\] (?:friends: )?(.{1,32}?) joined /g)) add(m[1]);
   for (const m of text.matchAll(/ is named (.+?) from the hub/g)) add(m[1]);
-  let removed = 0, skipping = false;
+  let removed = 0, skipping = false, crash = false;
   const kept = [];
   for (const line of text.split(/\r?\n/)) {
     const m = /^\[\d\d:\d\d:\d\d[.\d]*\]\s*(?:\[([^\]]+)\])?/.exec(line);
-    if (m) skipping = PRIVATE.has((m[1] || '').trim().toLowerCase());
-    if (skipping || (!m && /steam/i.test(line))) { removed++; continue; }
+    if (m) { skipping = PRIVATE.has((m[1] || '').trim().toLowerCase()); crash = false; }
+    else if (CRASH.test(line)) { crash = true; skipping = false; }
+    if (skipping || (!m && !crash && /steam/i.test(line))) { removed++; continue; }
     kept.push(line);
   }
+  kept.push('[cleaned] ' + removed + ' online and account lines removed');
   let out = kept.join('\r\n');
   let hidden = 0;
   const hide = (re, to) => { out = out.replace(re, (...a) => { hidden++; return typeof to === 'function' ? to(...a) : to; }); };
