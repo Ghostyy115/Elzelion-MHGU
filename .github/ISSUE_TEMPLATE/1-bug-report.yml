@@ -32,6 +32,7 @@ body:
       label: MHGU Recomp version
       description: The mod is made for 0.22.2 and tested only on it.
       options:
+        - "Another version"
         # versions start (filled in by .github/workflows/recomp-versions.yml)
         - "0.24.0"
         - "0.23.5"
@@ -46,9 +47,8 @@ body:
         - "0.22.1"
         - "0.22.0"
         # versions end
-        - "Another version"
     validations:
-      required: false
+      required: true
   - type: dropdown
     id: players
     attributes:
