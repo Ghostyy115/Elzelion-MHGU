@@ -74,11 +74,11 @@ body:
     attributes:
       value: |
         ## How to get log-clean.txt
-        ### 1. Close the game after the problem
+        ### 1. Close the game right after the problem
         ### 2. Open [the cleaning page](https://ghostyy115.github.io/Elzelion-MHGU/) and drop log.txt there
         ### 3. Save log-clean.txt and drag it into the box above
 
-        log.txt is in your MHGU Recomp folder, where mhgurecomp.exe is. The cleaning page uploads nothing. If the problem is with the installer, you don't need a log.
+        Do this right after you close the game: log.txt shows only the last time you played. It is in your MHGU Recomp folder, where mhgurecomp.exe is. The cleaning page uploads nothing. If the problem is with the installer, you don't need a log.
         **Don't send the original log.txt.** Your report will be public, and the original contains your Windows user name, Steam name and Steam ID.
   - type: textarea
     id: screenshots
