@@ -7,13 +7,14 @@ body:
     id: what
     attributes:
       label: What happened?
-      description: Say what you did and what went wrong.
+      description: Say what you did and what went wrong. If the installer stopped, copy its message here, without your Windows user name.
     validations:
       required: true
   - type: dropdown
     id: quest
     attributes:
       label: Which quest?
+      description: G1 is already chosen. Change it if it was not G1.
       options:
         - G1
         - G2
@@ -30,7 +31,7 @@ body:
     id: version
     attributes:
       label: MHGU Recomp version
-      description: The mod is made for 0.22.2 and tested only on it.
+      description: Choose your version. The mod is made for 0.22.2 and tested only on it.
       options:
         - "Another version"
         # versions start (filled in by .github/workflows/recomp-versions.yml)
@@ -53,6 +54,7 @@ body:
     id: players
     attributes:
       label: Solo or online?
+      description: Solo is already chosen. Change it if you played online.
       options:
         - Solo
         - Online
@@ -76,8 +78,8 @@ body:
         ### 2. Open [the cleaning page](https://ghostyy115.github.io/Elzelion-MHGU/) and drop log.txt there
         ### 3. Save log-clean.txt and drag it into the box above
 
-        log.txt is in your MHGU Recomp folder, where mhgurecomp.exe is. The cleaning page works on your PC only and sends nothing.
-        **Don't send the original log.txt.** This page is public, and the original contains your Windows user name, Steam name and Steam ID.
+        log.txt is in your MHGU Recomp folder, where mhgurecomp.exe is. The cleaning page uploads nothing. If the problem is with the installer, you don't need a log.
+        **Don't send the original log.txt.** Your report will be public, and the original contains your Windows user name, Steam name and Steam ID.
   - type: textarea
     id: screenshots
     attributes:
