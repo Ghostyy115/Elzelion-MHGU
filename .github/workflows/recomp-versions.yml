@@ -1,0 +1,36 @@
+name: Update Recomp versions
+# Once a day: adds new MHGU Recomp releases to the version list of the bug report form.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update the list
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/morerokk/MHGURecomp/releases?per_page=100" --jq '.[] | select(.draft | not) | .tag_name' > "$RUNNER_TEMP/tags.txt"
+          python3 - <<'PY'
+          import os, pathlib, re
+          form = pathlib.Path('.github/ISSUE_TEMPLATE/1-bug-report.yml')
+          tags = pathlib.Path(os.environ['RUNNER_TEMP'], 'tags.txt').read_text().split()
+          found = {tuple(map(int, t.split('.'))) for t in tags if re.fullmatch(r'\d+\.\d+\.\d+', t)}
+          found = sorted((v for v in found if v >= (0, 22, 0)), reverse=True)
+          if (0, 22, 2) not in found: raise SystemExit('version list looks wrong, nothing changed')
+          lines = ''.join('        - "%d.%d.%d"\n' % v for v in found)
+          text = form.read_text()
+          new, n = re.subn(r'(# versions start[^\n]*\n).*?( *# versions end)', lambda m: m[1] + lines + m[2], text, flags=re.S)
+          if n != 1: raise SystemExit('markers not found')
+          form.write_text(new)
+          PY
+          if git diff --quiet; then echo "No new version"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Add new MHGU Recomp version to the bug report form"
+          git push
