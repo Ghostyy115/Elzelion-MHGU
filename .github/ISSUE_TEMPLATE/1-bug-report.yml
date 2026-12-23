@@ -58,19 +58,26 @@ body:
         - Online
     validations:
       required: true
+  - type: markdown
+    attributes:
+      value: "# Drop log.txt here"
   - type: textarea
     id: log
     attributes:
-      label: Your log.txt
-      description: |
-        1. After the problem, close the game. Don't start it again yet, a new start erases the old log.
-        2. Open your MHGU Recomp folder, where `mhgurecomp.exe` is.
-        3. Drag the file `log.txt` into this box.
-
-        Look through it first. Everyone can see it, and it can contain folder names from your PC.
-      placeholder: Drag log.txt here
+      label: log.txt
+      placeholder: Drag the file here
     validations:
       required: false
+  - type: markdown
+    attributes:
+      value: |
+        ## How to get log.txt
+        ### 1. Close the game after the problem
+        ### 2. Open your MHGU Recomp folder, where mhgurecomp.exe is
+        ### 3. Drag log.txt into the box above
+
+        Do this before you start the game again, because a new start erases the old log.
+        Look through the file first. Everyone can see it, and it can contain folder names from your PC.
   - type: textarea
     id: screenshots
     attributes:
