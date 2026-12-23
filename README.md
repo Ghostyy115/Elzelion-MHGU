@@ -3,7 +3,7 @@ Hunt Elzelion from Monster Hunter Frontier Z, with its own attacks, arena and mu
 
 ## Before you start
 You need a Windows PC with:
-- [MHGU Recomp](https://github.com/morerokk/MHGURecomp/releases) and your own game data. Tested with 0.22.2, solo only.
+- [MHGU Recomp **0.22.2**](https://github.com/morerokk/MHGURecomp/releases/tag/0.22.2) and your own game data. The mod is made for this version and tested only on it, solo. Older or newer versions are not tested.
 - [forge](https://github.com/Fexty12573/forge/releases) and [0-mhgu-sdk](https://github.com/super-wzk/mhgu-mods) in the `mods` folder, switched on.
 - Your own copy of Monster Hunter Frontier Z. The mod is built from its files, so it can't work without them.
 
