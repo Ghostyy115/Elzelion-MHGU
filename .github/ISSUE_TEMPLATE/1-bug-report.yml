@@ -77,7 +77,10 @@ body:
         ### 3. Drag log.txt into the box above
 
         Send it right after you close the game. It shows what happened the last time you played.
-        Everyone can see the file, and it can contain folder names from your PC.
+
+        ## Hide your details first
+        This page is public. log.txt contains your **Windows user name**, your **Steam name** and your **Steam ID**, and after online play it may contain IP addresses.
+        Open the file in Notepad and replace them with XXX (Ctrl+H) before you send it. Not sure how? Leave the box empty and just describe the problem.
   - type: textarea
     id: screenshots
     attributes:
@@ -85,3 +88,10 @@ body:
       placeholder: Drag pictures here, if you have any
     validations:
       required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Your privacy
+      options:
+        - label: This report shows no personal details. I hid them in log.txt and the pictures, or I added no files.
+          required: true
