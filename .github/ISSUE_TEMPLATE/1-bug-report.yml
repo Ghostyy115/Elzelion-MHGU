@@ -1,0 +1,54 @@
+name: Bug report
+description: Something is broken or looks wrong.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Say what you did and what went wrong.
+    validations:
+      required: true
+  - type: dropdown
+    id: quest
+    attributes:
+      label: Which quest?
+      options:
+        - G1
+        - G2
+        - G3
+        - G4
+        - G5
+        - G6
+        - G7
+        - Not in a quest
+        - The installer
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MHGU Recomp version
+      placeholder: "0.22.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: players
+    attributes:
+      label: Solo or online?
+      options:
+        - Solo
+        - Online
+    validations:
+      required: true
+  - type: textarea
+    id: files
+    attributes:
+      label: log.txt or screenshots
+      description: |
+        **Where it is:** log.txt is in your MHGU Recomp folder, the same folder as mhgurecomp.exe.
+        Copy it before you start the game again, then drop it in this box.
+        Look through it first. Everyone can see it, and it can contain folder names from your PC.
+    validations:
+      required: false
