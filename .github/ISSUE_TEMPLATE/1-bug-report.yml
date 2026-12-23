@@ -26,11 +26,26 @@ body:
         - The installer
     validations:
       required: true
-  - type: input
+  - type: dropdown
     id: version
     attributes:
       label: MHGU Recomp version
-      placeholder: "0.22.2"
+      options:
+        - "I don't know"
+        - "Newer than 0.24.0"
+        - "0.24.0"
+        - "0.23.5"
+        - "0.23.4"
+        - "0.23.3"
+        - "0.23.2"
+        - "0.23.1"
+        - "0.23.0"
+        - "0.22.4"
+        - "0.22.3"
+        - "0.22.2"
+        - "0.22.1"
+        - "0.22.0"
+        - "Older than 0.22.0"
     validations:
       required: true
   - type: dropdown
