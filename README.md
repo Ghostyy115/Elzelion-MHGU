@@ -31,7 +31,7 @@ Pick one, fill in the short form and click **Create**. You need a free GitHub ac
 <a href="https://github.com/Ghostyy115/Elzelion-MHGU/issues/new?template=2-suggestion.yml"><img src="images/idea.svg" width="400" alt="Suggestion: an idea to make the mod better"></a>
 </p>
 
-For a bug, close the game and add `log.txt` before you play again. The form shows where to find it.
+For a bug, close the game and send `log.txt` right away. The form shows where to find it.
 
 ## Credits
 Made with a lot of help from AI (Claude). Uses mhgu-sdk and tools by super-wzk (MIT License), and forge by Fexty12573. Monster Hunter belongs to Capcom.
