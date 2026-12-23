@@ -60,27 +60,24 @@ body:
       required: true
   - type: markdown
     attributes:
-      value: "# Drop log.txt here"
+      value: "# Drop log-clean.txt here"
   - type: textarea
     id: log
     attributes:
-      label: log.txt
-      placeholder: Drag the file here
+      label: log-clean.txt
+      placeholder: Drag log-clean.txt here
     validations:
       required: false
   - type: markdown
     attributes:
       value: |
-        ## How to get log.txt
+        ## How to get log-clean.txt
         ### 1. Close the game after the problem
-        ### 2. Open your MHGU Recomp folder, where mhgurecomp.exe is
-        ### 3. Drag log.txt into the box above
+        ### 2. Open [the cleaning page](https://ghostyy115.github.io/Elzelion-MHGU/) and drop log.txt there
+        ### 3. Save log-clean.txt and drag it into the box above
 
-        Send it right after you close the game. It shows what happened the last time you played.
-
-        ## Hide your details first
-        This page is public. log.txt contains your **Windows user name**, your **Steam name** and your **Steam ID**, and after online play it may contain IP addresses.
-        Open the file in Notepad and replace them with XXX (Ctrl+H) before you send it. Not sure how? Leave the box empty and just describe the problem.
+        log.txt is in your MHGU Recomp folder, where mhgurecomp.exe is. The cleaning page works on your PC only and sends nothing.
+        **Don't send the original log.txt.** This page is public, and the original contains your Windows user name, Steam name and Steam ID.
   - type: textarea
     id: screenshots
     attributes:
@@ -93,5 +90,5 @@ body:
     attributes:
       label: Your privacy
       options:
-        - label: This report shows no personal details. I hid them in log.txt and the pictures, or I added no files.
+        - label: This report shows no personal details. My log is log-clean.txt, and my pictures show no names.
           required: true
