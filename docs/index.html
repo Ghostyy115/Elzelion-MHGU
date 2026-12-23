@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clean your log.txt</title>
+<style>
+body { margin: 0; background: #0d1117; color: #f0f6fc; font: 18px/1.5 "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 32px 16px; }
+h1 { font-size: 34px; margin: 0 0 8px; }
+#drop { display: block; margin: 24px 0; padding: 48px 16px; border: 3px dashed #3d444d; border-radius: 12px; text-align: center; font-size: 26px; font-weight: 600; cursor: pointer; }
+#drop.over, #drop:focus-within { border-color: #238636; background: #161b22; }
+#drop span { display: block; font-size: 16px; font-weight: 400; color: #9198a1; }
+#file { position: absolute; opacity: 0; width: 1px; height: 1px; }
+button, a.back { display: inline-block; margin: 0 8px 12px 0; padding: 12px 22px; border: 0; border-radius: 8px; background: #238636; color: #fff; font: 600 18px "Segoe UI", Helvetica, Arial, sans-serif; text-decoration: none; cursor: pointer; }
+a.back { background: #30363d; }
+textarea { box-sizing: border-box; width: 100%; height: 320px; background: #161b22; color: #f0f6fc; border: 1px solid #3d444d; border-radius: 8px; padding: 12px; font: 13px/1.5 Consolas, monospace; white-space: pre; }
+#error { color: #ff7b72; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Clean your log.txt</h1>
+<p>This page hides your personal details. It works on your PC only: your file is not sent anywhere.</p>
+<label id="drop">Drop log.txt here<span>or click to choose it. It is in your MHGU Recomp folder.</span><input id="file" type="file" accept=".txt,.log"></label>
+<p id="error" role="alert"></p>
+<section id="result" hidden>
+<p id="summary" role="status"></p>
+<button id="save">Save log-clean.txt</button><a class="back" href="https://github.com/Ghostyy115/Elzelion-MHGU/issues/new?template=1-bug-report.yml">Go to the bug report</a>
+<p>Have a quick look before you send it:</p>
+<textarea id="out" readonly aria-label="Cleaned log" spellcheck="false"></textarea>
+</section>
+</main>
+<script>
+'use strict';
+// Lines of these parts of the game can hold chat, player names, friend and session codes, or addresses: removed whole.
+const PRIVATE = new Set(['ldn', 'ryuldn', 'steam', 'discord', 'chat', 'swkbd', 'room', 'xbridge', 'autojoin', 'control', 'net', 'offline', 'lobby', 'friends']);
+const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+function clean(text) {
+  const names = new Set();
+  const add = s => { s = (s || '').trim(); if (s.length > 2) names.add(s); };
+  for (const m of text.matchAll(/[\\/](?:Users|home)[\\/]+([^\\/\r\n"']+)/gi)) add(m[1]);
+  for (const m of text.matchAll(/logged in as (.+?), app \d/g)) add(m[1]);
+  for (const m of text.matchAll(/\[ldn\] (?:friends: )?(.{1,32}?) joined /g)) add(m[1]);
+  for (const m of text.matchAll(/ is named (.+?) from the hub/g)) add(m[1]);
+  let removed = 0, skipping = false;
+  const kept = [];
+  for (const line of text.split(/\r?\n/)) {
+    const m = /^\[\d\d:\d\d:\d\d[.\d]*\]\s*(?:\[([^\]]+)\])?/.exec(line);
+    if (m) skipping = PRIVATE.has((m[1] || '').trim().toLowerCase());
+    if (skipping || (!m && /steam/i.test(line))) { removed++; continue; }
+    kept.push(line);
+  }
+  let out = kept.join('\r\n');
+  let hidden = 0;
+  const hide = (re, to) => { out = out.replace(re, (...a) => { hidden++; return typeof to === 'function' ? to(...a) : to; }); };
+  hide(/([\\/](?:Users|home)[\\/]+)[^\\/\r\n"']+/gi, (_, start) => start + 'XXX');
+  hide(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, 'XXX');
+  hide(/\b(?:STEAM_\d:\d:\d+|\[U:1:\d+\])/g, 'XXX');
+  hide(/\b7656119\d{10}\b/g, 'XXX');
+  hide(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, 'XXX');
+  hide(/\b(?:[0-9a-f]{1,4}:){3,7}:?[0-9a-f]{1,4}\b/gi, 'XXX');
+  hide(/\b(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}\b/gi, 'XXX');
+  for (const n of [...names].sort((a, b) => b.length - a.length))
+    hide(new RegExp('(?<![\\p{L}\\p{N}_])' + escapeRe(n) + '(?![\\p{L}\\p{N}_])', 'giu'), 'XXX');
+  return { out, removed, hidden };
+}
+
+const $ = id => document.getElementById(id);
+let result = '';
+
+async function load(file) {
+  $('error').textContent = '';
+  $('result').hidden = true;
+  if (!file) return;
+  if (file.size > 100e6) { $('error').textContent = 'This file is too big for a log.txt.'; return; }
+  const text = await file.text();
+  if (!text.includes('MHGU Recomp')) { $('error').textContent = 'This is not the log.txt of MHGU Recomp.'; return; }
+  const r = clean(text);
+  result = r.out;
+  $('out').value = result;
+  $('summary').textContent = 'Done. Removed ' + r.removed + ' online and account lines, and hid ' + r.hidden + ' details.';
+  $('result').hidden = false;
+}
+
+$('file').addEventListener('change', e => { load(e.target.files[0]); e.target.value = ''; });
+for (const type of ['dragover', 'drop', 'dragleave'])
+  addEventListener(type, e => { e.preventDefault(); $('drop').classList.toggle('over', type === 'dragover'); });
+addEventListener('drop', e => load(e.dataTransfer.files[0]));
+$('save').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([result], { type: 'text/plain' }));
+  a.download = 'log-clean.txt';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+});
+</script>
+</body>
+</html>
