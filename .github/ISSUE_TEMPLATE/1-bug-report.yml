@@ -47,8 +47,9 @@ body:
     attributes:
       label: log.txt or screenshots
       description: |
-        **Where it is:** log.txt is in your MHGU Recomp folder, the same folder as mhgurecomp.exe.
-        Copy it before you start the game again, then drop it in this box.
+        After the problem, close the game and drop log.txt here. It shows what happened the last time you played.
+        **Where it is:** in your MHGU Recomp folder, the same folder as mhgurecomp.exe.
+        **Already played again?** Then the log of the problem is gone, because each start makes a new one. If it happens again, send that one.
         Look through it first. Everyone can see it, and it can contain folder names from your PC.
     validations:
       required: false
