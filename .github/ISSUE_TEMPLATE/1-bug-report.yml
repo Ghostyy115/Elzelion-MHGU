@@ -33,6 +33,7 @@ body:
       description: The mod is made for 0.22.2 and tested only on it.
       options:
         # versions start (filled in by .github/workflows/recomp-versions.yml)
+        - "0.24.0"
         - "0.23.5"
         - "0.23.4"
         - "0.23.3"
