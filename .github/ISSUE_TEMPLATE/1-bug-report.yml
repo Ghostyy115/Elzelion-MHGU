@@ -76,8 +76,8 @@ body:
         ### 2. Open your MHGU Recomp folder, where mhgurecomp.exe is
         ### 3. Drag log.txt into the box above
 
-        Do this before you start the game again, because a new start erases the old log.
-        Look through the file first. Everyone can see it, and it can contain folder names from your PC.
+        Send it right after you close the game. It shows what happened the last time you played.
+        Everyone can see the file, and it can contain folder names from your PC.
   - type: textarea
     id: screenshots
     attributes:
