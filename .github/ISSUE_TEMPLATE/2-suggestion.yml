@@ -1,0 +1,11 @@
+name: Suggestion
+description: An idea to make the mod better.
+title: "Idea: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is your idea?
+    validations:
+      required: true
