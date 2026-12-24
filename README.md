@@ -19,10 +19,13 @@ The installer checks it and tells you if it is a different version.
 </details>
 
 ## Install
-1. Download **[Elzelion-MHGU.zip](https://github.com/Ghostyy115/Elzelion-MHGU/releases/download/v1.0.0/Elzelion-MHGU.zip)**.
+1. Download **[Elzelion-MHGU-1.1.0.zip](https://github.com/Ghostyy115/Elzelion-MHGU/releases/download/v1.1.0/Elzelion-MHGU-1.1.0.zip)**.
 2. Unzip it anywhere **except** the `mods` folder, for example in Downloads.
 3. Close the game and run `Install-Elzelion.bat`. After about 2 minutes the mod is in the right place.
 4. Start the game. The quests are in the hub on the G rank pages, and each page opens when your hunter reaches that rank.
+
+## Update from an older version
+Do the same steps with the new download, in a new folder. Don't delete anything yourself: the installer replaces the old version and copies your save first. Your materials and armour stay.
 
 ## Remove the mod
 First sell or use all Elzelion materials and gear. Removing the mod while you still have them is not tested. The installer put a copy of your save in the folder `save-backup`, inside the unzipped folder.
