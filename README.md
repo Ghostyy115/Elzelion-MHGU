@@ -13,13 +13,13 @@ You need a Windows PC with:
 
 The SHA-256 of `mhfo-hd.dll` must be:
 
-`0ad5b09c446ee63683de3e2f8c8c001d61da3bae0d7a16e61385dc797a709130`
+`cbfcafb7faf62e32c8b1ff751a96c6a4a6d1b97d6e2cd14f08c9f4ea0f044e82`
 
 The installer checks it and tells you if it is a different version.
 </details>
 
 ## Install
-1. Download **[Elzelion-MHGU-1.1.1.zip](https://github.com/Ghostyy115/Elzelion-MHGU/releases/download/v1.1.1/Elzelion-MHGU-1.1.1.zip)**.
+1. Download **[Elzelion-MHGU-1.1.2.zip](https://github.com/Ghostyy115/Elzelion-MHGU/releases/download/v1.1.2/Elzelion-MHGU-1.1.2.zip)**.
 2. Unzip it anywhere **except** the `mods` folder, for example in Downloads.
 3. Close the game and run `Install-Elzelion.bat`. After about 2 minutes the mod is in the right place.
 4. Start the game. The quests are in the hub on the G rank pages, and each page opens when your hunter reaches that rank.
