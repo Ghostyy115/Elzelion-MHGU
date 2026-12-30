@@ -19,7 +19,7 @@ The installer checks it and tells you if it is a different version.
 </details>
 
 ## Install
-1. Download **[Elzelion-MHGU-1.1.3.zip](https://github.com/Ghostyy115/Elzelion-MHGU/releases/download/v1.1.3/Elzelion-MHGU-1.1.3.zip)**.
+1. Download **[Elzelion-MHGU-1.1.4.zip](https://github.com/Ghostyy115/Elzelion-MHGU/releases/download/v1.1.4/Elzelion-MHGU-1.1.4.zip)**.
 2. Unzip it anywhere **except** the `mods` folder, for example in Downloads.
 3. Close the game and run `Install-Elzelion.bat`. After about 2 minutes the mod is in the right place.
 4. Start the game. The quests are in the hub on the G rank pages, and each page opens when your hunter reaches that rank.
