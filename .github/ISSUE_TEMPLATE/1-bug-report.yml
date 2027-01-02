@@ -35,6 +35,8 @@ body:
       options:
         - "Another version"
         # versions start (filled in by .github/workflows/recomp-versions.yml)
+        - "0.25.6"
+        - "0.25.5"
         - "0.25.4"
         - "0.25.3"
         - "0.25.2"
